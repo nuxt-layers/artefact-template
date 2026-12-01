@@ -47,6 +47,9 @@
     "build:playground": "nuxt build examples/minimal-host",
     "dev": "nuxt dev examples/minimal-host --host 127.0.0.1 --port 3110",
     "test:smoke": "node --test tests/minimal-host.test.mjs",
-    "check": "pnpm toolchain:verify && pnpm typecheck && pnpm test && pnpm check:composition && pnpm build:playground && pnpm test:smoke"
+    "check": "pnpm toolchain:verify && pnpm test:toolchain-sync && pnpm typecheck && pnpm test && pnpm check:composition && pnpm build:playground && pnpm test:smoke",
+    "toolchain:drift": "node scripts/sync-toolchain.mjs --check",
+    "toolchain:sync": "node scripts/sync-toolchain.mjs --apply",
+    "test:toolchain-sync": "node --test tests/toolchain-sync.test.mjs"
   }
 }

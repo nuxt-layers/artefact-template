@@ -11,9 +11,7 @@
   "devDependencies": {
     "@types/node": "26.6.11",
     "typescript": "6.0.3",
-    "vue-tsc": "3.3.14",
-    "tsx": "4.23.15",
-    "playwright": "1.65.1"
+    "vue-tsc": "3.3.14"
   },
   "frameworkManaged": {
     "nitropack": "2.14.0",
@@ -23,5 +21,6 @@
     "repository": "nuxt-layers-test/application-test-template",
     "revision": "445453b4f238c7c8e0fc3c5ca8093d7458e8f0ee",
     "path": "toolchain.json"
-  }
+  },
+  "profile": "nuxt-layer-development"
 }
