@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1",
+  "name": "@nuxt-layers/example",
+  "version": "0.0.0",
+  "classification": "foundation",
+  "provides": [
+    {
+      "capability": "ExampleService",
+      "contractVersion": "1"
+    }
+  ],
+  "requires": []
+}

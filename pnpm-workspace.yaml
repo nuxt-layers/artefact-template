@@ -1,0 +1,10 @@
+# Only reviewed dependency build scripts are enabled.
+allowBuilds:
+  esbuild: true
+
+minimumReleaseAge: 1440
+blockExoticSubdeps: true
+
+overrides:
+  # Preserve the accepted mitigation for GHSA-v5rq-49vh-5v5c.
+  '@simple-git/argv-parser': ^2.0.1
