@@ -24,6 +24,8 @@ jobs:
       - name: Generate and verify lockfile
         run: |
           npm exec --yes --package=corepack@$COREPACK_VERSION -- corepack pnpm install --lockfile-only --no-frozen-lockfile
+          npm exec --yes --package=corepack@$COREPACK_VERSION -- corepack pnpm update vite --depth 100 --lockfile-only --no-frozen-lockfile
+          git diff --exit-code -- package.json pnpm-workspace.yaml
           npm exec --yes --package=corepack@$COREPACK_VERSION -- corepack pnpm install --frozen-lockfile
       - name: Verify consumer
         run: |
