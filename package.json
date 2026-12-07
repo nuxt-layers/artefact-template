@@ -31,27 +31,28 @@
   },
   "devDependencies": {
     "nuxt": "4.7.1",
-    "vue": "3.5.46",
-    "vue-router": "5.6.0",
+    "vue": "3.5.47",
+    "vue-router": "5.6.1",
     "@types/node": "26.6.11",
     "typescript": "6.0.3",
     "vue-tsc": "3.3.14",
-    "@nuxt-layers-test/development-tools": "github:nuxt-layers-test/development-tools#master"
+    "@nuxt-layers-test/development-tools": "github:nuxt-layers-test/development-tools#change/central-catalogue-and-test-helpers"
   },
   "scripts": {
     "dev:prepare": "nuxt prepare examples/minimal-host",
     "postinstall": "pnpm dev:prepare",
-    "toolchain:verify": "development-tools toolchain verify",
+    "toolchain:verify": "development-tools toolchain verify --catalogue",
     "typecheck": "nuxt typecheck examples/minimal-host",
     "test": "node --test tests/contracts.test.mjs",
     "check:composition": "development-tools architecture composition scripts/architecture-composition.json --table",
     "build:playground": "nuxt build examples/minimal-host",
     "dev": "nuxt dev examples/minimal-host --host 127.0.0.1 --port 3110",
     "test:smoke": "node --test tests/minimal-host.test.mjs",
-    "check": "pnpm toolchain:verify && pnpm typecheck && pnpm test && pnpm check:architecture && pnpm build:playground && pnpm test:smoke",
+    "check": "pnpm toolchain:verify && pnpm typecheck && pnpm test && pnpm check:architecture && pnpm check:package && pnpm build:playground && pnpm test:smoke",
     "toolchain:drift": "development-tools toolchain sync --check",
     "toolchain:sync": "development-tools toolchain sync --apply",
     "check:architecture": "development-tools architecture check",
-    "report:architecture": "development-tools architecture report"
+    "report:architecture": "development-tools architecture report",
+    "check:package": "development-tools package check"
   }
 }

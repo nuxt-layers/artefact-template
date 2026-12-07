@@ -5,6 +5,7 @@ import { createServer } from 'node:net'
 import { fileURLToPath } from 'node:url'
 import { setTimeout as delay } from 'node:timers/promises'
 import test from 'node:test'
+import { requestExpected } from '@nuxt-layers-test/development-tools/http'
 
 test('the built minimal host serves the inherited headless contract', { timeout: 30000 }, async t => {
   const probe = createServer()
@@ -44,7 +45,6 @@ test('the built minimal host serves the inherited headless contract', { timeout:
   assert.ok(response, 'Built server did not respond: ' + output)
   assert.equal(response.status, 200, output)
   assert.deepEqual(await response.json(), { marker: 'nuxt-layers-artefact-template' })
-  const page = await fetch(base + '/', { signal: AbortSignal.timeout(5000) })
-  assert.equal(page.status, 200)
-  assert.match(await page.text(), /Artefact template/)
+  const page = await requestExpected(base + '/', { status: 200, timeout: 5000 })
+  assert.match(page.body, /Artefact template/)
 })
