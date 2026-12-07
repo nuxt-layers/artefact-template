@@ -36,7 +36,7 @@
     "@types/node": "26.6.11",
     "typescript": "6.0.3",
     "vue-tsc": "3.3.14",
-    "@nuxt-layers-test/development-tools": "github:nuxt-layers-test/development-tools#change/central-catalogue-and-test-helpers"
+    "@nuxt-layers-test/development-tools": "github:nuxt-layers-test/development-tools#master"
   },
   "scripts": {
     "dev:prepare": "nuxt prepare examples/minimal-host",

@@ -18,9 +18,9 @@
     "vite": "8.4.1"
   },
   "source": {
-    "repository": "nuxt-layers-test/application-test-template",
-    "revision": "66c6c0880f8f03d58148dc7dff899cfec5bda460",
-    "path": "toolchain.json"
+    "repository": "nuxt-layers-test/development-tools",
+    "revision": "f3ed5a75f0a65b1fb752e3a69c5e8e8c665a9d3f9f65f749da26242753a8632a",
+    "path": "toolchain-catalogue.json"
   },
   "profile": "nuxt-layer-development"
 }
