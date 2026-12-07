@@ -51,7 +51,7 @@
     "toolchain:drift": "node scripts/sync-toolchain.mjs --check",
     "toolchain:sync": "node scripts/sync-toolchain.mjs --apply",
     "test:toolchain-sync": "node --test tests/toolchain-sync.test.mjs",
-    "check:architecture": "node scripts/check-architecture.mjs layout && node scripts/check-architecture.mjs composition scripts/architecture-composition.json",
+    "check:architecture": "node scripts/check-architecture.mjs layout && node scripts/check-architecture.mjs composition scripts/architecture-composition.json --table",
     "test:architecture": "node --test tests/architecture-checks.test.mjs"
   }
 }
