@@ -1,0 +1,17 @@
+{
+  "groups": [
+    {
+      "name": "artefact-template",
+      "complete": true,
+      "entries": [
+        {
+          "path": "examples/minimal-host/nuxt.config.ts",
+          "match": "extends: ['../..']"
+        },
+        {
+          "path": "examples/minimal-host/server/api/template-smoke.get.ts"
+        }
+      ]
+    }
+  ]
+}

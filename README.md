@@ -62,3 +62,11 @@ Add only the runtime libraries, provider ports, infrastructure manifest, owned s
 Framework-independent artefacts use the applicable Node/TypeScript/pnpm conventions, explicit exports, and a minimal independent consumer instead of Nuxt, Vue and the Nuxt example. Do not add an artificial framework, server or data store. The composition budget and verification must be adapted to the actual public contract.
 
 See [CONTRACT.md](CONTRACT.md) for the template demonstration. This repository is scaffolding, not a production capability.
+
+## Architecture conformance
+
+`pnpm check:architecture` runs the structural layout check and the declared minimal-host composition measurement. `pnpm check:composition` continues to check the original example.
+
+`pnpm test:architecture` tests the verifier itself. The dependency-free checker is copied identically between the two templates; maintain the implementation in `artefact-template` and synchronise the tested copy in this repository when changed. `node scripts/check-architecture.mjs inventory <literal-marker>` lists candidate source references for review; names and counts are not a proof of encapsulation. Review all capability-specific integration including wrappers and runtime setup, document justified exclusions and mark a selection complete only after review. A `src/` tree in a Nuxt-contributing repository requires architectural justification; the structural check reports review required, not an automatic exception. A standalone library may retain `src/`.
+
+`node scripts/check-architecture.mjs upgrade <baseline-commit> <candidate-commit>` checks committed consumer source independence (dependency value changes and a changed lockfile only; a lockfile-only refresh is allowed). Run against an isolated dependency-only consumer commit; keep test additions separately reviewable. Verify actual resolved provider identity, frozen installation, migrations, public compatibility, build, security and functional acceptance separately. None of these structural checks proves operational completeness: exercise actual source-owned operations and protected queries, with real providers where required, under the governing development protocol. Report missing evidence explicitly. Do not treat a successful reporting run as a passing architecture gate.
