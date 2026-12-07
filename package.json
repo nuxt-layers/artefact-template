@@ -35,23 +35,23 @@
     "vue-router": "5.6.0",
     "@types/node": "26.6.11",
     "typescript": "6.0.3",
-    "vue-tsc": "3.3.14"
+    "vue-tsc": "3.3.14",
+    "@nuxt-layers-test/development-tools": "github:nuxt-layers-test/development-tools#3e73337e9500502f06a65dea7a1174d63c21d6b18436761bb8885331224bb6e9"
   },
   "scripts": {
     "dev:prepare": "nuxt prepare examples/minimal-host",
     "postinstall": "pnpm dev:prepare",
-    "toolchain:verify": "node scripts/verify-toolchain.mjs",
+    "toolchain:verify": "development-tools toolchain verify",
     "typecheck": "nuxt typecheck examples/minimal-host",
     "test": "node --test tests/contracts.test.mjs",
-    "check:composition": "node scripts/check-composition.mjs",
+    "check:composition": "development-tools architecture composition scripts/architecture-composition.json --table",
     "build:playground": "nuxt build examples/minimal-host",
     "dev": "nuxt dev examples/minimal-host --host 127.0.0.1 --port 3110",
     "test:smoke": "node --test tests/minimal-host.test.mjs",
-    "check": "pnpm toolchain:verify && pnpm test:toolchain-sync && pnpm typecheck && pnpm test && pnpm check:composition && pnpm check:architecture && pnpm test:architecture && pnpm build:playground && pnpm test:smoke",
-    "toolchain:drift": "node scripts/sync-toolchain.mjs --check",
-    "toolchain:sync": "node scripts/sync-toolchain.mjs --apply",
-    "test:toolchain-sync": "node --test tests/toolchain-sync.test.mjs",
-    "check:architecture": "node scripts/check-architecture.mjs layout && node scripts/check-architecture.mjs composition scripts/architecture-composition.json --table",
-    "test:architecture": "node --test tests/architecture-checks.test.mjs"
+    "check": "pnpm toolchain:verify && pnpm typecheck && pnpm test && pnpm check:architecture && pnpm build:playground && pnpm test:smoke",
+    "toolchain:drift": "development-tools toolchain sync --check",
+    "toolchain:sync": "development-tools toolchain sync --apply",
+    "check:architecture": "development-tools architecture check",
+    "report:architecture": "development-tools architecture report"
   }
 }
